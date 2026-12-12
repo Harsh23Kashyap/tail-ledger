@@ -13,4 +13,6 @@ Verified against the uncommitted first application release on 13 December 2026.
 
 - Exact browser-engine checker passed all 8,448 output laws, 591,360 state probabilities and 25,344 tolerance decisions; projection/seal and release-manifest checks also passed.
 
-Pending before publication: accessibility audit, deliberate load-failure/retry, remaining exports, tablet view, uninterrupted walk and release/hosted verification. Spoken screen-reader testing, OS reduced-motion testing and a full keyboard audit have not been performed.
+Expanded-content axe audit: zero violations and 51 passing rules, with 15 color-contrast and one link-in-text-block items requiring manual review. Tablet 800px details were inspected. A genuine private-server index 404 disabled controls and hid the review area; after restoring the endpoint, Retry recovered case 71. Both state and budget CSVs downloaded.
+
+Pending before publication: uninterrupted walk and release/hosted verification. Spoken screen-reader testing, OS reduced-motion testing and a full keyboard audit have not been performed.
