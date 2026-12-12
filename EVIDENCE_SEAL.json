@@ -1,0 +1,18 @@
+{
+  "FINDINGS.md": "b1b1f64f57f5da46318b2eec56591c1cabe3c9a89aea0e95ba2d464cb9692156",
+  "FRESH_REPRODUCTION.json": "fdeb28a6d09f3c9c77051d7fe5433b82a72fb23d13475b721dabd1176452d049",
+  "INPUTS.json": "afa17812352d37fbea1e13ccf3254a825073116d5f34e026e516e6153780dab9",
+  "PAPER_READ_COVERAGE.json": "68c64790d66ec01b2ab08679ea6cd52f2110e3e48eb0d9b0d4293f8747c75eb4",
+  "PROTOCOL.md": "0b6fce5709a9a836e0a734900ed957f4dc7c237fbcc2008de2b1751b0ddff5e9",
+  "REPRODUCTION_ENVIRONMENT.json": "83571f35f0c5403161972efeb4888490f10ef2a79e92b8b260bbc184af0d7d58",
+  "SOURCE_HASHES.json": "5ef6fb65575285d1c0bf4685d037fa959d74f965c6356fd161c9ec1649e4de3e",
+  "results/main/COMPLETE.json": "d75b8e02795d3fec40b8e70c2d9ae1813dda6080d31d85295eb662751abad44d",
+  "results/main/records.json": "b07fee85892589893b2635c332a5b4a8ff6a2301c7ad0bd2f837c0980f93bf4d",
+  "results/main/stratified-summary.json": "df0fbafc0f3093c4a9d817d1b9382c0b6e8b1a93043a0549763ca83c12e106de",
+  "results/main/summary.json": "ed559e651f6f3c030fc3ace2e1e90a4d8c95a7644354a06639ef3fa5fa7b163c",
+  "study/analyze_groups.py": "f4eeb5eabaf0184e27a0b2162d13b09a3913ffc6487dfc54464150afb9104a69",
+  "study/check.py": "e36bed27142cc09075b69dc049513ce98b6ccc7c2402726f935ab70c7e705f12",
+  "study/check_inputs_and_groups.py": "ef4d73cd4cc9139de052929e0f2780de51e37a7b247deac10674e6b1554ed167",
+  "study/freeze_inputs.py": "7c1f9cbae6469050f98e7cfcd5d9ff4e77387e46b6eb08939bb36ff4bb964518",
+  "study/run.py": "9354959030be3430efbe9bf2a53323dace501102f3feb051fec3628b88a6b1ab"
+}
