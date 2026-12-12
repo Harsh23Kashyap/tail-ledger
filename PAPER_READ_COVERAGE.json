@@ -1,0 +1,55 @@
+{
+  "url": "https://arxiv.org/pdf/2511.07869v1",
+  "pages": 41,
+  "layout_lines": 2930,
+  "read_ranges": [
+    [
+      1,
+      220
+    ],
+    [
+      221,
+      480
+    ],
+    [
+      481,
+      780
+    ],
+    [
+      781,
+      1080
+    ],
+    [
+      1081,
+      1400
+    ],
+    [
+      1401,
+      1740
+    ],
+    [
+      1741,
+      2070
+    ],
+    [
+      2071,
+      2400
+    ],
+    [
+      2401,
+      2670
+    ],
+    [
+      2671,
+      2930
+    ]
+  ],
+  "scope": "FullpreprintEOF includingAlgorithms1\u20136,Definitions3\u201322,Propositions/Lemmas/Theorems7\u201339,Remarks29\u201339,allproofsandreferences",
+  "rendered_inspection": [
+    "Page5Algorithm3",
+    "Page15Algorithm6"
+  ],
+  "observed_pseudocode_discrepancy": "Algorithm3 batch index increments+2 whereasAlgorithm6 increments+1; use unambiguous Algorithm5 single-step primitive, not a silent fullRS2 reconstruction. Also Algorithm3 conditioning notation has ambiguous unrevealedZ entries; Definition19 clarifies pre-block marginals.",
+  "implementation_scope": "Ownpaper-based finite-support law calculation aroundAlgorithm5/Proposition18. No native author code, full recursion, diffusion, neuraloracle, PRAMorhardwareclaim.",
+  "source_discovery": "Officialresearchpage/arXivhadnocode link;focusedexacttitlegithubsearchdidnotidentifyauthorcode;CatalyzeXrequest-code state only. This is not proof no code exists."
+}
