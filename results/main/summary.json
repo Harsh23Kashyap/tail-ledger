@@ -1,0 +1,78 @@
+{
+  "cases": 256,
+  "evaluated_case_caps": 8448,
+  "policy_decisions": 768,
+  "by_epsilon": {
+    "1/1000": {
+      "cases": 256,
+      "certified_cases": 255,
+      "false_certificates": 0,
+      "finite_law_feasible_cases": 256,
+      "conservative_abstentions": 1,
+      "certified_mean_cap": 8.098039215686274,
+      "paired_extra_cap_vs_finite_law": 405,
+      "fixed_cap_violations": {
+        "0": 150,
+        "1": 150,
+        "2": 149,
+        "4": 139,
+        "8": 87,
+        "16": 25,
+        "32": 0
+      },
+      "certified_caps_vs_fixed8": {
+        "less": 131,
+        "equal": 5,
+        "more": 119
+      }
+    },
+    "1/100": {
+      "cases": 256,
+      "certified_cases": 256,
+      "false_certificates": 0,
+      "finite_law_feasible_cases": 256,
+      "conservative_abstentions": 0,
+      "certified_mean_cap": 5.015625,
+      "paired_extra_cap_vs_finite_law": 418,
+      "fixed_cap_violations": {
+        "0": 150,
+        "1": 149,
+        "2": 139,
+        "4": 89,
+        "8": 29,
+        "16": 0,
+        "32": 0
+      },
+      "certified_caps_vs_fixed8": {
+        "less": 170,
+        "equal": 16,
+        "more": 70
+      }
+    },
+    "1/20": {
+      "cases": 256,
+      "certified_cases": 256,
+      "false_certificates": 0,
+      "finite_law_feasible_cases": 256,
+      "conservative_abstentions": 0,
+      "certified_mean_cap": 2.8046875,
+      "paired_extra_cap_vs_finite_law": 425,
+      "fixed_cap_violations": {
+        "0": 140,
+        "1": 94,
+        "2": 54,
+        "4": 0,
+        "8": 0,
+        "16": 0,
+        "32": 0
+      },
+      "certified_caps_vs_fixed8": {
+        "less": 256,
+        "equal": 0,
+        "more": 0
+      }
+    }
+  },
+  "zero_distance_cases": 106,
+  "scope": "Exact finite-support law calculations; not recursive RS2, neural or hardware execution"
+}

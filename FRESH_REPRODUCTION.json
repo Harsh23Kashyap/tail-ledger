@@ -1,0 +1,29 @@
+{
+  "artifacts": [
+    {
+      "file": "records.json",
+      "bytes": 7196770,
+      "sha256": "b07fee85892589893b2635c332a5b4a8ff6a2301c7ad0bd2f837c0980f93bf4d",
+      "fresh_byte_equal": true
+    },
+    {
+      "file": "summary.json",
+      "bytes": 1826,
+      "sha256": "ed559e651f6f3c030fc3ace2e1e90a4d8c95a7644354a06639ef3fa5fa7b163c",
+      "fresh_byte_equal": true
+    },
+    {
+      "file": "COMPLETE.json",
+      "bytes": 126,
+      "sha256": "d75b8e02795d3fec40b8e70c2d9ae1813dda6080d31d85295eb662751abad44d",
+      "fresh_byte_equal": true
+    },
+    {
+      "file": "stratified-summary.json",
+      "bytes": 103275,
+      "sha256": "df0fbafc0f3093c4a9d817d1b9382c0b6e8b1a93043a0549763ca83c12e106de",
+      "fresh_byte_equal": true
+    }
+  ],
+  "scope": "Exact finite-support calculation; no stochastic sampler or hardware execution"
+}
