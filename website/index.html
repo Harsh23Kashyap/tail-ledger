@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Review the exact distributional effect of a finite rejection fallback budget. A study related to Parallel Sampling via Autospeculation."
+    />
+    <title>Tail Ledger · When the fallback stops</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to configuration review</a>
+    <header>
+      <a class="brand" href="#"
+        >TAIL <b>LEDGER</b><span>Finite-support sampling study</span></a
+      ><a href="https://github.com/Harsh23Kashyap/tail-ledger"
+        >Source & records ↗</a
+      >
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Related to Anari et al. · Autospeculation</p>
+          <h1>What happens when<br />the fallback <em>stops?</em></h1>
+          <p class="lead">
+            A finite budget can change a sampler’s output. Inspect the error
+            before treating a capped fallback as exact.
+          </p>
+          <a class="primary" href="#desk"
+            >Review the configuration <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <div class="opening-proof">
+          <p class="eyebrow">One saved counterexample</p>
+          <div class="large">
+            <strong>1.83%</strong
+            ><span>exact finite-law TV<br />with a budget of 8</span>
+          </div>
+          <p>
+            A 1% tolerance is missed in 29 of 256 authored cases. The
+            bound-based planner certifies all 256 at that tolerance, using
+            different budgets.
+          </p>
+          <p class="small">
+            The terminal target shortcut is our modification. The paper’s
+            untruncated sampler is exact. Full-table direct sampling is also
+            exact and needs no speculation.
+          </p>
+        </div>
+      </section>
+      <section id="desk" tabindex="-1">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / Configuration review</p>
+            <h2>Keep the budget.<br />Check the law.</h2>
+          </div>
+          <div class="presets">
+            <button id="counterexample" disabled>
+              Load the fixed-8 counterexample</button
+            ><button id="abstention" disabled>
+              Load a conservative abstention
+            </button>
+          </div>
+        </div>
+        <p id="loading" role="status">
+          Loading and verifying the saved evidence…
+        </p>
+        <button id="retry" hidden>Retry loading evidence</button>
+        <div class="selectors">
+          <label>Interaction family<select id="family" disabled></select></label
+          ><label
+            >Binary variables<select id="n" disabled>
+              <option value="6">6 variables</option>
+              <option value="8">8 variables</option>
+            </select></label
+          ><label
+            >Interaction factor<select id="factor" disabled>
+              <option>1</option>
+              <option>2</option>
+              <option>4</option>
+              <option>8</option>
+            </select></label
+          ><label
+            >Pinning<select id="pinning" disabled>
+              <option value="0">None</option>
+              <option value="1">Bits 0/1 = 00</option>
+              <option value="2">Bits 0/1 = 01</option>
+              <option value="3">Bits 0/1 = 11</option>
+            </select></label
+          >
+        </div>
+        <div id="work" hidden>
+          <div class="case-line">
+            <p id="case-label"></p>
+            <span id="policy-label">Manual budget</span>
+          </div>
+          <div class="budget-control">
+            <label
+              >TV tolerance<select id="epsilon">
+                <option value="1/1000">0.1%</option>
+                <option value="1/100" selected>1%</option>
+                <option value="1/20">5%</option>
+              </select></label
+            >
+            <div>
+              <label for="cap"
+                >Fallback proposal cap <output id="cap-output">8</output></label
+              ><input
+                id="cap"
+                type="range"
+                min="0"
+                max="32"
+                value="8"
+                step="1"
+              />
+              <div class="range-labels">
+                <span>0</span><span>16</span><span>32</span>
+              </div>
+            </div>
+            <div class="budget-buttons">
+              <button id="bound-policy">Use sufficient-bound cap</button
+              ><button id="law-policy">Use finite-law minimum</button>
+            </div>
+          </div>
+          <div class="verdict-grid">
+            <div>
+              <p class="eyebrow">Exact finite-law error</p>
+              <h3 id="tv"></h3>
+              <p id="exact-verdict" role="status"></p>
+            </div>
+            <div>
+              <p class="eyebrow">Sufficient tail bound</p>
+              <h3 id="bound"></h3>
+              <p id="bound-verdict" role="status"></p>
+            </div>
+            <div>
+              <p class="eyebrow">Expected allocated slots · dK</p>
+              <h3 id="slots"></h3>
+              <p class="small">
+                One-batch model only. Enumeration, planning, the terminal draw
+                and other costs are excluded.
+              </p>
+            </div>
+          </div>
+          <p id="plan-note" class="plan-note"></p>
+          <div class="plots">
+            <div>
+              <div class="plot-heading">
+                <h3>Where the probability goes</h3>
+                <button id="walk">Play cap walk</button>
+              </div>
+              <svg
+                id="flow"
+                role="img"
+                aria-labelledby="flow-title flow-desc"
+                viewBox="0 0 640 235"
+              ></svg>
+              <p id="walk-status" class="small" aria-live="off">
+                A finite walk through saved budgets, not a stochastic sample
+                trace.
+              </p>
+            </div>
+            <div>
+              <h3>Exact error and sufficient bound</h3>
+              <svg
+                id="curve"
+                role="img"
+                aria-labelledby="curve-title curve-desc"
+                viewBox="0 0 640 280"
+              ></svg>
+              <div class="legend">
+                <span><b class="solid"></b>Exact TV</span
+                ><span><b class="dashed"></b>Sufficient bound</span
+                ><span><b class="tolerance"></b>Tolerance</span>
+              </div>
+              <p class="small">
+                The bound can be above the tolerance even when the actual
+                finite-law error meets it.
+              </p>
+            </div>
+          </div>
+          <div class="witness">
+            <div>
+              <p class="eyebrow">02 / Error witness</p>
+              <h3>An event that attains the TV distance.</h3>
+              <p id="witness-summary"></p>
+              <button id="largest">Inspect the largest excess state</button
+              ><label
+                >Individual finite state<select id="state"></select
+              ></label>
+              <p class="small">
+                Bit strings run from variable 0 on the left. Only states
+                consistent with the pinning are available.
+              </p>
+            </div>
+            <div>
+              <div
+                class="table-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Individual state probabilities"
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Quantity</th>
+                      <th scope="col">Probability</th>
+                    </tr>
+                  </thead>
+                  <tbody id="state-rows"></tbody>
+                </table>
+              </div>
+              <details>
+                <summary>Exact fractions for this state</summary>
+                <dl id="state-exact"></dl>
+              </details>
+            </div>
+          </div>
+          <div class="review">
+            <div>
+              <h3>Save a configuration review.</h3>
+              <label
+                >Review note · stored on this device<textarea
+                  id="note"
+                  rows="4"
+                  placeholder="Does this cap meet the required tolerance? What does the full-table assumption leave out?"
+                ></textarea>
+              </label>
+              <p id="storage" role="status"></p>
+            </div>
+            <div class="downloads">
+              <button id="export-review">Download configuration · JSON</button
+              ><button id="export-states">
+                Download all finite states · CSV</button
+              ><button id="export-budgets">Download budget curve · CSV</button>
+              <p class="small">
+                Downloads retain exact fractions, the model, pinning, policy and
+                scope. No mail or remote inference is triggered.
+              </p>
+            </div>
+          </div>
+          <details>
+            <summary>Current configuration as a readable data table</summary>
+            <div
+              class="table-scroll"
+              tabindex="0"
+              role="region"
+              aria-label="Current configuration data"
+            >
+              <table>
+                <tbody id="configuration-rows"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="research">
+        <p class="eyebrow">03 / What was established</p>
+        <h2>A certificate is useful.<br />Its cost still matters.</h2>
+        <p>
+          At TV tolerance 1%, the sufficient-bound rule chose a mean cap of
+          5.016, versus 8 for the fixed rule and 3.383 for the stronger
+          finite-law selector. It needed more than eight proposals in 70 cases.
+          At tolerance 0.1%, it used more expected slots than fixed-8 and
+          conservatively abstained once.
+        </p>
+        <div class="controls-note">
+          <h3>The stronger exact controls</h3>
+          <p>
+            With the full target table already available, direct categorical
+            sampling is exact and needs no speculation. A terminal
+            residual-table repair is exact too. Both require enumerated
+            distributions; this project establishes correctness accounting, not
+            an overall computational advantage.
+          </p>
+        </div>
+        <details>
+          <summary>All three tolerances and the work model</summary>
+          <div
+            class="table-scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Tolerance comparison"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">TV tolerance</th>
+                  <th scope="col">Fixed-8 violations</th>
+                  <th scope="col">Bound certificates</th>
+                  <th scope="col">False certificates</th>
+                  <th scope="col">Conservative abstentions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">0.1%</th>
+                  <td>87 / 256</td>
+                  <td>255 / 256</td>
+                  <td>0</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <th scope="row">1%</th>
+                  <td>29 / 256</td>
+                  <td>256 / 256</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">5%</th>
+                  <td>0 / 256</td>
+                  <td>256 / 256</td>
+                  <td>0</td>
+                  <td>0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Expected allocated fallback slots in the one-batch model are dK. At
+            1% tolerance: adaptive 1.738018 versus fixed-8 1.922646. At 0.1%, on
+            255 jointly certified cases: 2.766227 versus 1.926389. This
+            accounting excludes enumeration, normalization, planning, residual
+            construction and the terminal draw. It is not elapsed time, GPU
+            speed, oracle-query count or recursive RS² round complexity.
+          </p>
+        </details>
+        <details>
+          <summary>Why a finite target fallback changes the law</summary>
+          <p>
+            Let μ be the target, ν the product of its marginals, d = TV(μ,ν),
+            and R the normalized positive residual (μ − ν)₊/d. The initial
+            speculation is accepted with probability 1 − d. Each
+            residual-acceptance proposal succeeds with probability d.
+          </p>
+          <p>
+            After K attempts, unconditional unresolved mass is t = d(1 − d)ᴷ.
+            Returning a direct μ draw on that event rather than R gives Pᴷ = μ +
+            t(μ − R), so TV(Pᴷ,μ) = t · TV(μ,R) ≤ t. The planner uses this
+            sufficient bound and abstains when no cap up to 32 certifies the
+            tolerance. The paper already explains residual rejection and
+            geometric batching; no new sampling theorem is claimed.
+          </p>
+        </details>
+        <details>
+          <summary>
+            Exact calculation, independent checks and limitations
+          </summary>
+          <p>
+            We evaluated 64 authored integer-weight binary models, with 6 or 8
+            variables, eight interaction families, four strengths and four
+            pinnings per model. Exact rational arithmetic covers 256 conditional
+            targets, 8,448 case/cap laws and 768 policy decisions. An
+            independent checker reconstructs the target and marginals,
+            propagates accepted/unresolved mass, and checks every law, witness
+            event, residual repair and selected budget.
+          </p>
+          <p>
+            All four fresh-run artifacts matched byte for byte. Additional
+            checks cover input topologies, pinning completeness, scalar
+            projections, tolerance monotonicity and the registered group
+            results. Full target enumeration is exponential in the variable
+            count. These small finite-support results do not establish
+            generalization to learned oracles or large problems.
+          </p>
+        </details>
+        <details>
+          <summary>Paper, reading scope and reproducibility</summary>
+          <p>
+            Related work: Anari, Baronio, Chen, Haqi, Koehler, Li and Vuong,
+            <a href="https://arxiv.org/abs/2511.07869v1"
+              >Parallel Sampling via Autospeculation</a
+            >. We read the full 41-page preprint, including all proofs and
+            references, and visually checked Algorithms 3 and 6. This project
+            uses the Algorithm 5 primitive and Proposition 18.
+          </p>
+          <p>
+            This is our paper-based finite-support implementation. No author
+            code was identified in the inspected official sources and focused
+            search; that does not prove none exists. The full recursive sampler,
+            diffusion scheme, asymptotic guarantees, neural oracles and hardware
+            experiments were not reproduced. Protocols, inputs, exact results,
+            independent checks and reading coverage are in the
+            <a href="https://github.com/Harsh23Kashyap/tail-ledger"
+              >repository</a
+            >.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · Independent finite-support study</span
+      ><a href="mailto:harsh.kashyap2001@gmail.com">Contact</a>
+    </footer>
+  </body>
+</html>
