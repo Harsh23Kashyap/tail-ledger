@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=optional");
 :root {
   --paper: #edf0ed;
   --panel: #fafbf6;
@@ -45,9 +45,6 @@ button {
   min-height: 44px;
   padding: 10px 15px;
   cursor: pointer;
-  transition:
-    background 0.15s,
-    color 0.15s;
 }
 button:hover {
   background: var(--soft);
@@ -71,13 +68,14 @@ p {
 h1,
 h2,
 h3 {
-  font-family: "Barlow Condensed", "Trebuchet MS", sans-serif;
+  font-family: "Barlow Condensed", "Arial Narrow", "Avenir Next Condensed",
+    "Liberation Sans Narrow", "Trebuchet MS", sans-serif;
   font-weight: 500;
   line-height: 1.03;
   margin: 0 0 20px;
 }
 h1 {
-  font-size: clamp(60px, 7.3vw, 108px);
+  font-size: clamp(52px, 6vw, 88px);
   letter-spacing: -0.025em;
 }
 h1 em {
@@ -726,5 +724,45 @@ footer {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+#desk {
+  min-height: 100vh;
+}
+.selectors > *,
+.intro > *,
+.budget-control > * {
+  min-width: 0;
+}
+.plots svg {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  font-size: 14px;
+}
+input[type="range"] {
+  min-height: 44px;
+}
+summary {
+  min-height: 44px;
+}
+.chart-table {
+  max-height: 380px;
+}
+.chart-table table {
+  min-width: 480px;
+}
+#flow-rows td:last-child {
+  overflow-wrap: anywhere;
+  max-width: 260px;
+}
+#budget-rows tr[aria-current="true"] {
+  background: var(--soft);
+}
+
+@media (max-width: 650px) {
+  h1 br {
+    display: none;
   }
 }

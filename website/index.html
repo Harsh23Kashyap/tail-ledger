@@ -8,6 +8,10 @@
       content="Review the exact distributional effect of a finite rejection fallback budget. A study related to Parallel Sampling via Autospeculation."
     />
     <title>Tail Ledger · When the fallback stops</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23edf0ed'/%3E%3Cpath d='M5 8h22M5 16h15M5 24h8' stroke='%23245a58' stroke-width='3'/%3E%3C/svg%3E"
+    />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
@@ -24,7 +28,7 @@
       <section class="intro">
         <div>
           <p class="eyebrow">Related to Anari et al. · Autospeculation</p>
-          <h1>What happens when<br />the fallback <em>stops?</em></h1>
+          <h1>What happens when <br />the fallback <em>stops?</em></h1>
           <p class="lead">
             A finite budget can change a sampler’s output. Inspect the error
             before treating a capped fallback as exact.
@@ -121,8 +125,9 @@
               </div>
             </div>
             <div class="budget-buttons">
-              <button id="bound-policy">Use sufficient-bound cap</button
-              ><button id="law-policy">Use finite-law minimum</button>
+              <button id="bound-policy" disabled>
+                Use sufficient-bound cap</button
+              ><button id="law-policy" disabled>Use finite-law minimum</button>
             </div>
           </div>
           <div class="verdict-grid">
@@ -150,7 +155,7 @@
             <div>
               <div class="plot-heading">
                 <h3>Where the probability goes</h3>
-                <button id="walk">Play cap walk</button>
+                <button id="walk" disabled>Play cap walk</button>
               </div>
               <svg
                 id="flow"
@@ -177,17 +182,63 @@
                 ><span><b class="tolerance"></b>Tolerance</span>
               </div>
               <p class="small">
-                The bound can be above the tolerance even when the actual
-                finite-law error meets it.
+                Squares mark the saved sufficient-bound minimum; triangles mark
+                the saved finite-law minimum. The bound can be above the
+                tolerance even when the actual finite-law error meets it.
               </p>
             </div>
           </div>
+          <details id="chart-data">
+            <summary>Read probability flow and all saved budgets</summary>
+            <p>
+              Flow values include exact fractions. Budget display values are
+              rounded; the configuration table and CSV retain the exact
+              fractions. These are saved finite-law calculations, not sampled
+              counts.
+            </p>
+            <div
+              class="table-scroll chart-table"
+              tabindex="0"
+              role="region"
+              aria-label="Probability flow values"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Flow lane</th>
+                    <th scope="col">Probability</th>
+                    <th scope="col">Exact fraction</th>
+                  </tr>
+                </thead>
+                <tbody id="flow-rows"></tbody>
+              </table>
+            </div>
+            <div
+              class="table-scroll chart-table"
+              tabindex="0"
+              role="region"
+              aria-label="Saved budget curve values"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Cap K</th>
+                    <th scope="col">Exact-law TV</th>
+                    <th scope="col">Sufficient bound</th>
+                    <th scope="col">Slots dK</th>
+                  </tr>
+                </thead>
+                <tbody id="budget-rows"></tbody>
+              </table>
+            </div>
+          </details>
           <div class="witness">
             <div>
               <p class="eyebrow">02 / Error witness</p>
               <h3>An event that attains the TV distance.</h3>
               <p id="witness-summary"></p>
-              <button id="largest">Inspect the largest excess state</button
+              <button id="largest" disabled>
+                Inspect the largest excess state</button
               ><label
                 >Individual finite state<select id="state"></select
               ></label>
@@ -232,13 +283,16 @@
               <p id="storage" role="status"></p>
             </div>
             <div class="downloads">
-              <button id="export-review">Download configuration · JSON</button
-              ><button id="export-states">
+              <button id="export-review" disabled>
+                Download configuration · JSON</button
+              ><button id="export-states" disabled>
                 Download all finite states · CSV</button
-              ><button id="export-budgets">Download budget curve · CSV</button>
+              ><button id="export-budgets" disabled>
+                Download budget curve · CSV
+              </button>
               <p class="small">
                 Downloads retain exact fractions, the model, pinning, policy and
-                scope. No mail or remote inference is triggered.
+                scope. Your note is included in the JSON review.
               </p>
             </div>
           </div>
@@ -259,7 +313,7 @@
       </section>
       <section class="research">
         <p class="eyebrow">03 / What was established</p>
-        <h2>A certificate is useful.<br />Its cost still matters.</h2>
+        <h2>A sufficient certificate.<br />A separate work budget.</h2>
         <p>
           At TV tolerance 1%, the sufficient-bound rule chose a mean cap of
           5.016, versus 8 for the fixed rule and 3.383 for the stronger
